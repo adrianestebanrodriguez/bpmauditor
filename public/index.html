@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría Integral Res. 2674 | Gestión de Inocuidad</title>
+
+  <!--
+    ═══════════════════════════════════════════════════════════════════════════
+    POLÍTICA DE SEGURIDAD DE CONTENIDO (CSP)
+    Restringe orígenes de scripts, estilos y conexiones para mitigar
+    ataques XSS, clickjacking y exfiltración de datos.
+    ═══════════════════════════════════════════════════════════════════════════
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self'
+      https://cdn.tailwindcss.com
+      https://unpkg.com
+      https://www.gstatic.com
+      https://cdnjs.cloudflare.com;
+    style-src 'self'
+      https://fonts.googleapis.com
+      https://cdn.tailwindcss.com
+      'unsafe-inline';
+    font-src 'self' https://fonts.gstatic.com;
+    connect-src 'self'
+      https://formspree.io
+      https://firestore.googleapis.com
+      https://identitytoolkit.googleapis.com
+      https://securetoken.googleapis.com
+      *.firebaseio.com;
+    img-src 'self' data: blob:;
+    frame-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    upgrade-insecure-requests;
+  ">
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Utilidades Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2pdf.js para exportar reportes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Iconos Lucide (versión fija por seguridad) -->
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body class="text-slate-800">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 p-2 rounded-xl shadow-md shadow-blue-200">
+          <i data-lucide="shield-check" class="text-white h-6 w-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-none">Auditoría Integral 2674</h1>
+          <p class="text-[10px] text-blue-600 font-bold uppercase tracking-widest mt-1">Base Normativa
+            Completa (Art. 1 - 51)</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
+        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+        <span class="text-[10px] font-bold text-slate-500 uppercase">Sistema Operativo</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-container" class="max-w-4xl mx-auto px-4 py-8">
+
+    <!-- PASO 1: REGISTRO -->
+    <section id="step-register" class="animate-fade-in space-y-6">
+      <div class="bg-blue-600 p-8 rounded-3xl text-white relative overflow-hidden">
+        <div class="relative z-10">
+          <h2 class="text-2xl font-bold mb-2">Evaluación de Estándares Sanitarios</h2>
+          <p class="text-blue-100 text-sm max-w-xl leading-relaxed">
+            Diagnóstico exhaustivo basado en la <strong>Resolución 2674 de 2013</strong>.
+            Cubriendo Edificaciones, Equipos, Personal, Procesos y Saneamiento.
+          </p>
+        </div>
+        <i data-lucide="microscope" class="absolute right-[-20px] bottom-[-20px] h-48 w-48 text-white/10 rotate-12"></i>
+      </div>
+
+      <form id="register-form" class="bg-white p-8 rounded-3xl border border-slate-200 card-shadow space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Responsable / Auditor</label>
+            <div class="relative">
+              <i data-lucide="user-check" class="absolute left-3 top-3 h-5 w-5 text-slate-400"></i>
+              <input required type="text" name="nombre"
+                class="pl-10 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="Nombre completo" maxlength="200">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Establecimiento</label>
+            <div class="relative">
+              <i data-lucide="factory" class="absolute left-3 top-3 h-5 w-5 text-slate-400"></i>
+              <input required type="text" name="empresa"
+                class="pl-10 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="Razón Social" maxlength="200">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Correo Electrónico</label>
+            <div class="relative">
+              <i data-lucide="mail" class="absolute left-3 top-3 h-5 w-5 text-slate-400"></i>
+              <input required type="email" name="email"
+                class="pl-10 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="ejemplo@correo.com" maxlength="254">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">WhatsApp Corporativo</label>
+            <div class="relative">
+              <i data-lucide="phone" class="absolute left-3 top-3 h-5 w-5 text-slate-400"></i>
+              <input required type="tel" name="whatsapp"
+                class="pl-10 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                placeholder="3xx xxx xxxx" maxlength="20" pattern="[0-9\s\+\(\)\-]+">
+            </div>
+          </div>
+          <div class="space-y-1 md:col-span-2">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sector Económico</label>
+            <select name="sector" title="Seleccione su sector económico"
+              class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+              <option>Restaurantes / Servicios de Alimentación</option>
+              <option>Fábrica de Alimentos y Bebidas</option>
+              <option>Almacenamiento y Centros de Distribución</option>
+              <option>Expendio de Alimentos</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-register"
+          class="w-full bg-slate-900 hover:bg-black text-white font-bold py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl">
+          Siguiente Paso <i data-lucide="arrow-right" size="20"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- PASO 2: CARGA -->
+    <section id="step-upload" class="animate-fade-in space-y-8 hidden">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold text-slate-900">Registro de Evidencia</h2>
+        <p class="text-slate-500 text-sm mt-1">Capture o suba fotos de áreas de proceso, equipos o personal.</p>
+      </div>
+
+      <div id="drop-zone"
+        class="border-2 border-dashed border-slate-300 rounded-[2.5rem] p-16 bg-white hover:bg-blue-50/50 transition-all cursor-pointer relative group">
+        <input type="file" id="file-input" accept="image/*"
+          class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+        <div id="upload-prompt" class="flex flex-col items-center">
+          <div class="bg-blue-50 p-6 rounded-full mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="camera" class="h-12 w-12 text-blue-600"></i>
+          </div>
+          <p class="font-bold text-slate-700">Subir Fotografía Técnica</p>
+          <p class="text-xs text-slate-400 mt-2">Áreas críticas de control sanitario</p>
+        </div>
+        <div id="file-ready" class="hidden flex flex-col items-center">
+          <i data-lucide="check-circle-2" class="h-16 w-16 text-emerald-500 mb-4"></i>
+          <p id="file-name-display" class="font-bold text-slate-900 text-lg"></p>
+          <span
+            class="text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full mt-3">Evidencia
+            Lista</span>
+        </div>
+      </div>
+
+      <button id="btn-analyze" disabled
+        class="w-full py-4 rounded-2xl font-bold text-lg bg-slate-200 text-slate-400 cursor-not-allowed transition-all">
+        Iniciar Diagnóstico de Cumplimiento
+      </button>
+    </section>
+
+    <!-- PASO 3: PROCESANDO -->
+    <section id="step-analyzing" class="animate-fade-in flex flex-col items-center justify-center py-16 hidden">
+      <div class="relative w-48 h-48 mb-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100">
+          <circle class="text-slate-100 stroke-current" stroke-width="4" cx="50" cy="50" r="46"
+            fill="transparent"></circle>
+          <circle id="progress-bar-circle" class="text-blue-600 progress-ring__circle stroke-current"
+            stroke-width="4" stroke-linecap="round" cx="50" cy="50" r="46" fill="transparent"
+            stroke-dasharray="289" stroke-dashoffset="289"></circle>
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center flex-col">
+          <span id="progress-text" class="text-4xl font-black text-slate-900">0%</span>
+        </div>
+      </div>
+      <h3 class="text-2xl font-bold text-slate-900 mb-2">Motor de Análisis Sanitario</h3>
+      <p id="analysis-status" class="text-slate-500 text-sm font-medium h-6"></p>
+    </section>
+
+    <!-- PASO 4: RESULTADOS -->
+    <section id="step-results" class="animate-fade-in space-y-8 hidden">
+
+      <!-- Score -->
+      <div class="bg-white rounded-[2rem] overflow-hidden border border-slate-200 card-shadow">
+        <div id="score-header" class="p-12 text-white text-center transition-colors duration-1000">
+          <p class="text-[10px] font-bold uppercase tracking-[0.3em] mb-4 opacity-80">Cumplimiento Resolución 2674</p>
+          <div id="score-display" class="text-8xl font-black mb-4">0%</div>
+          <div id="status-badge" class="inline-block px-8 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-white/20"></div>
+        </div>
+
+        <div class="p-10">
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="text-slate-900 font-black text-xl flex items-center gap-3">
+              <i data-lucide="clipboard-list" class="text-blue-600"></i>
+              Detalle de Hallazgos
+            </h3>
+          </div>
+          <div id="findings-container" class="grid grid-cols-1 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Hoja de Ruta -->
+      <div class="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center gap-4 mb-10 border-b border-white/10 pb-8">
+            <div class="bg-blue-500/20 p-4 rounded-2xl">
+              <i data-lucide="shield-alert" class="text-blue-400 h-8 w-8"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-2xl">Recomendaciones Técnicas</h3>
+              <p class="text-blue-300 text-sm">Acciones prioritarias para evitar sanciones</p>
+            </div>
+          </div>
+          <div id="actions-container" class="space-y-6"></div>
+
+          <!-- SUSCRIPCIÓN PAYPal (botón seguro, sin URL en el DOM) -->
+          <div class="mt-12 p-8 bg-blue-600 rounded-[2rem] text-center shadow-2xl shadow-blue-500/20 border border-blue-400/30">
+            <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="zap" class="text-white h-8 w-8"></i>
+            </div>
+            <h4 class="text-xl font-bold mb-2">¡Lleva tu Auditoría al Siguiente Nivel!</h4>
+            <p class="text-blue-100 text-sm mb-8 leading-relaxed">
+              Ya hiciste tu primera evaluación gratuita de tu planta de producción.<br>
+              <span class="text-lg font-black text-white mt-1 block">Adquiere la herramienta por USD 69 /mes</span>
+            </p>
+            <button data-paypal="subscribe"
+              class="inline-block w-full bg-white text-blue-600 hover:bg-blue-50 font-black py-5 rounded-2xl transition-all transform hover:scale-[1.02] shadow-xl cursor-pointer">
+              Suscribirme Ahora
+            </button>
+          </div>
+
+          <div class="mt-12 pt-10 border-t border-white/10 flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1 text-center md:text-left">
+              <h4 class="font-bold text-xl mb-3">¿Necesita Fortalecer Su Establecimiento y Evitar Procesos Sancionatorios?</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">Contacte a nuestros especialistas para planes de saneamiento, capacitación y diseño de infraestructura.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+              <button id="pdf-btn"
+                class="w-full md:w-auto bg-slate-800 hover:bg-slate-700 text-white font-bold px-10 py-5 rounded-2xl flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-lg cursor-pointer">
+                <i data-lucide="download"></i> Descargar PDF
+              </button>
+              <a id="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                class="w-full md:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold px-10 py-5 rounded-2xl flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-lg shadow-blue-600/20">
+                <i data-lucide="message-circle"></i> Asesoría Experta
+              </a>
+            </div>
+          </div>
+        </div>
+        <i data-lucide="gavel" class="absolute right-[-30px] top-[-30px] h-40 w-40 text-white/5 -rotate-12"></i>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PAYPal (sin URL en el DOM, manejado por JS) -->
+  <div id="payment-modal" class="modal-overlay hidden">
+    <div class="modal-content animate-fade-in">
+      <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="crown" class="text-blue-600 h-8 w-8"></i>
+      </div>
+      <h3 class="text-2xl font-black text-slate-900 mb-3">Evaluación Completa</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mb-8">
+        Ya hiciste tu primera evaluación gratuita de tu planta de producción.<br>
+        <span class="text-lg font-bold text-slate-900 mt-2 block">Adquiere la herramienta por USD 69 /mes</span>
+      </p>
+      <button data-paypal="subscribe"
+        class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl transition-all shadow-xl shadow-blue-200 mb-4 cursor-pointer">
+        Adquirir Suscripción
+      </button>
+      <p class="text-[10px] text-slate-400 uppercase font-black tracking-widest">Gestión de Inocuidad Profesional</p>
+    </div>
+  </div>
+
+  <!-- Aplicación principal (módulo ES) -->
+  <script type="module" src="js/app.obf.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "bpmauditor",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Auditoría sanitaria con IA – Resolución 2674 de 2013",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node scripts/obfuscate.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^5.4.3"
+  }
+}

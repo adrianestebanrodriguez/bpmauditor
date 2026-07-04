@@ -1,0 +1,74 @@
+/* ==========================================================================
+ *  ESTILOS – Auditoría Integral Res. 2674
+ *  Los estilos utilitarios (Tailwind) se mantienen en el HTML.
+ *  Aquí sólo los estilos personalizados y críticos.
+ * ========================================================================== */
+
+/* ─── Fuente ──────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8fafc;
+}
+
+/* ─── Animaciones ──────────────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Círculo de progreso ─────────────────────────────────────────────── */
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ─── Utilidades ───────────────────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+/* ─── Sombras ──────────────────────────────────────────────────────────── */
+.card-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
+              0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* ─── Modal ────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 2rem;
+  max-width: 30rem;
+  width: 100%;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Drop zone ────────────────────────────────────────────────────────── */
+#drop-zone {
+  transition: background-color 0.2s ease;
+}

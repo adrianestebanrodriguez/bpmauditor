@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (API keys, secretos)
+.env
+
+# Sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Base de datos local
+*.db
+*.db-journal
